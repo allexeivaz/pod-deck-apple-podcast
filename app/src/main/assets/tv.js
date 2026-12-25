@@ -385,7 +385,8 @@
       if (e) { cur = e; return e; }
       slot = null;
     }
-    if (!visible(cur)) return null;
+    // O site esconde o link do cartão até o mouse passar: vale a visibilidade do cartão.
+    if (!cur || !cur.isConnected || !visible(closest(cur, CARD) || cur)) return null;
     const layer = openLayer();
     return layer && !closest(cur, LAYER)
       ? null : cur;
@@ -537,6 +538,17 @@
     if (np) { closeNowPlaying(); focusBar('cover'); return 'player'; }
     if (slot || openLayer()) return 'cursor';
     return focusPlayer() ? 'player' : 'cursor';
+  }
+
+  /** Botão de Informação: leva à barra e, de novo, volta ao ponto em que se estava na página. */
+  function info() {
+    lastKey = performance.now();
+    clearInterval(entering);
+    if (np) { closeNowPlaying(); focusBar('cover'); }
+    else if (openLayer()) return 'layer';
+    else if (slot) focusMain();
+    else focusPlayer();
+    return 'handled';
   }
 
   // Devolve {tap:[x,y]} quando é preciso um toque real (abre o teclado da TV).
@@ -935,6 +947,6 @@
     };
   }
 
-  window.__tv = { move, select, options, back, media, state, shortcut };
+  window.__tv = { move, select, options, back, media, state, shortcut, info };
   addStyle();
 })();

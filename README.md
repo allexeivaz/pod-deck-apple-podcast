@@ -15,6 +15,7 @@ Ele abre o player web oficial (podcasts.apple.com) e acrescenta a navegação po
 | Esquerda no conteúdo | Menu lateral |
 | Esquerda no menu lateral | "Tocando agora" |
 | Direita em um episódio de lista | Barra de reprodução |
+| Informação (Google TV) | De qualquer tela, vai à barra de reprodução; de novo, volta ao ponto em que estava |
 | Voltar longo ou Menu | Barra de reprodução; se já está nela, liga o cursor |
 | Avançar / retroceder | +30 s / -15 s, também fora do app |
 | Próxima | Próximo episódio da fila; sem fila, +30 s |
@@ -34,10 +35,10 @@ Ele abre o player web oficial (podcasts.apple.com) e acrescenta a navegação po
 
 ## Compilar e instalar
 
-Requer JDK 17 e Android SDK 35. `-PbuildRoot` evita erros por esta pasta ser sincronizada.
+Requer JDK 17 e Android SDK 35. `-PbuildRoot` e `--project-cache-dir` evitam erros por esta pasta ser sincronizada.
 
 ```bash
-JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew assembleDebug lintDebug -PbuildRoot=/tmp/poddeck
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew assembleDebug lintDebug --project-cache-dir /tmp/poddeck-cache -PbuildRoot=/tmp/poddeck
 ```
 
 O APK sai em `/tmp/poddeck/app/outputs/apk/debug/app-debug.apk`. Para a Fire TV, acrescente `-PfireTv`. Copie cada APK antes de gerar o outro: a segunda compilação apaga o primeiro.
@@ -56,7 +57,7 @@ Reinstalar mantém o login; desinstalar apaga. A cada versão, aumente `versionC
 4. Não publicar `app/src/debug/` nem os APKs das TVs: levam marcas da Apple.
 5. Ao terminar de montar a página, o site apaga atributos que não conhece. Por isso `state()` refaz o destaque.
 
-## Testes da 1.0.0 (25/12/2026)
+## Testes (1.0.0 e 1.0.1, 25/12/2026)
 
 | Item | Google TV (TCL, Android 12) | Fire TV Stick (Fire OS 7) |
 |---|---|---|
@@ -68,5 +69,6 @@ Reinstalar mantém o login; desinstalar apaga. A cada versão, aumente `versionC
 | Menu de opções | Funciona | Funciona |
 | Login, Início e biblioteca | Funciona | Não testado |
 | Busca | Funciona | Não testado |
+| Botão Informação | Funciona (tecla enviada por ADB) | Não se aplica: o sistema reserva a tecla. Use Menu |
 
 Não testados: podcast em vídeo, assinaturas pagas e fila com vários episódios.

@@ -302,6 +302,7 @@ class MainActivity : Activity() {
                 center -> ok()
                 event.keyCode == KeyEvent.KEYCODE_BACK -> back()
                 event.keyCode == KeyEvent.KEYCODE_MENU -> shortcut()
+                event.keyCode == KeyEvent.KEYCODE_INFO -> if (!cursorOn && popup == null) js("window.__tv&&__tv.info()")
             }
         }
         return true
@@ -486,7 +487,7 @@ class MainActivity : Activity() {
             KeyEvent.KEYCODE_DPAD_UP to "up", KeyEvent.KEYCODE_DPAD_DOWN to "down",
         )
         val OK = setOf(KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER)
-        val HANDLED = DIRECTIONS.keys + OK + KeyEvent.KEYCODE_BACK + KeyEvent.KEYCODE_MENU
+        val HANDLED = DIRECTIONS.keys + OK + KeyEvent.KEYCODE_BACK + KeyEvent.KEYCODE_MENU + KeyEvent.KEYCODE_INFO
         val TYPING = setOf(KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER)
         val MEDIA = mapOf(
             KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE to "toggle", KeyEvent.KEYCODE_HEADSETHOOK to "toggle",
