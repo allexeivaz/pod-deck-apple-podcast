@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">PodDeck</string>
+    <string name="channel_playback">Reprodução</string>
+    <string name="rewind">Voltar 15 segundos</string>
+    <string name="play_pause">Reproduzir ou pausar</string>
+    <string name="forward">Avançar 30 segundos</string>
+    <string name="cursor_on">Modo cursor: setas movem, OK clica</string>
+    <string name="cursor_off">Modo de navegação</string>
+    <string name="offline">Sem conexão com o Apple Podcasts.\nPressione OK para tentar de novo.</string>
+    <string name="no_webview">O Android System WebView não está disponível nesta TV.</string>
+</resources>

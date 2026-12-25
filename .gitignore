@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.jks
+*.keystore
+.DS_Store
+.kotlin/
+*.apk
+# Logos da Apple: só nas TVs do dono, fora de um repositório público
+app/src/debug/
