@@ -214,6 +214,9 @@
       : getComputedStyle(e).visibility !== 'hidden';
   }
 
+  // O site esconde o link do cartão até o mouse passar: vale a visibilidade do cartão.
+  const shown = (e) => !!e && e.isConnected && visible(closest(e, CARD) || e);
+
   function openLayer() {
     // role=dialog dentro do conteúdo é página (convite para entrar), não janela.
     const layers = [...document.querySelectorAll(LAYER)].filter((e) => visible(e) &&
@@ -315,15 +318,18 @@
   // Títulos de fileira ficam por último: abrem a lista completa, raramente o que se quer.
   const firstOf = (list) => list.find((e) => !e.matches('.title__button')) || list[0];
 
+  // Por onde se entra numa página: busca, botão de tocar, cartão ou episódio; filtros não.
+  const entry = (e) => e.matches('input,.content-play-button,.detailed-play-button') || !!closest(e, CARD) || !!rowOf(e);
+
   function focusDefault() {
     const all = candidates();
     if (openLayer()) return focus(all[0]);
     const main = all.filter((e) => zone(e) === 'main');
     const key = remembered.get(location.pathname);
     // Conteúdo ainda não chegou: fica no menu e entra assim que ele aparecer (ver state).
-    early = main.length ? 0 : performance.now();
+    early = main.some(entry) ? 0 : performance.now();
     focus((key && main.find((e) => keyOf(e) === key)) ||
-      main.find((e) => e.matches('.content-play-button,.detailed-play-button')) || firstOf(main) ||
+      main.find((e) => e.matches('.content-play-button,.detailed-play-button')) || main.find(entry) || firstOf(main) ||
       all.find((e) => closest(e, '.navigation-item--selected')) || all[0]);
   }
 
@@ -385,8 +391,7 @@
       if (e) { cur = e; return e; }
       slot = null;
     }
-    // O site esconde o link do cartão até o mouse passar: vale a visibilidade do cartão.
-    if (!cur || !cur.isConnected || !visible(closest(cur, CARD) || cur)) return null;
+    if (!shown(cur)) return null;
     const layer = openLayer();
     return layer && !closest(cur, LAYER)
       ? null : cur;
@@ -416,7 +421,7 @@
       ranked.push([score, e]);
     }
     ranked.sort((x, y) => x[0] - y[0]);
-    const hit = ranked.find(([, e]) => visible(e));
+    const hit = ranked.find(([, e]) => shown(e));
     return hit ? hit[1] : null;
   }
 
@@ -929,7 +934,7 @@
     if (login) closeNowPlaying();
     drawNowPlaying();
     if (!login && !np && !current() && document.querySelector('main')) focusDefault();
-    else if (!login && !np && early > lastKey && candidates().some((e) => zone(e) === 'main')) focusDefault();
+    else if (!login && !np && early > lastKey && candidates().some((e) => zone(e) === 'main' && entry(e))) focusDefault();
     // Ao terminar de montar a página, o site apaga atributos que não conhece: refaz o destaque.
     else if (cur && cur.isConnected && marked && !marked.hasAttribute('data-tv-kind')) {
       cur.setAttribute('data-tv-focus', '');
